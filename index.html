@@ -529,7 +529,19 @@ function selectPlane(plane){
  profile.selected=plane.id;saveProfile();renderLobby();sfx.power();
  lobbyMsg(plane.name+" chun liya — agla game isi plane se hoga");
 }
+
+const purchaseAdShown={plane:false,booster:false};
+function showPurchaseAd(kind){
+ if(purchaseAdShown[kind])return;
+ purchaseAdShown[kind]=true;
+ const ad=document.createElement("script");
+ ad.dataset.cfasync="false";
+ ad.src="https://abscloud.org/1/89c7d9aec4aad5e4a57219aba60f887f";
+ document.body.appendChild(ad);
+}
+
 function confirmBuy(kind,item){
+ showPurchaseAd(kind);
  confirmData={kind,item};
  const st=kind==="booster"?POWER_STYLE[item.id]:null;
  showModal(`
