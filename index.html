@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DY23NKVJ86"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DY23NKVJ86');
+    function trackGameStart(gameName = 'my_game') {
+      if (typeof gtag === 'function') {
+        gtag('event', 'game_start', { game_name: gameName });
+      }
+    }
+  </script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Rakesh Neon Shooter</title>
@@ -616,7 +630,7 @@ function setScreen(next){
 function startGame(){
  const now=Date.now();
  if(now-lastStart<250||screen==="playing")return;
- lastStart=now;ensureAudio();clearTimeout(deathTimer);hideModal();
+ lastStart=now;trackGameStart("Rakesh Neon Shooter");ensureAudio();clearTimeout(deathTimer);hideModal();
  const stars=g.stars;
  g=freshGame(profile.selected,profile.campaignLevel);
  if(stars&&stars.length)g.stars=stars;
